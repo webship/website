@@ -40,7 +40,7 @@
         "drupal/core-recommended": "^11.4 || ^12",
         "drupal/core-vendor-hardening": "^11.4 || ^12",
         "drupal/webapi_starter": "2.0.x-dev",
-        "drupal/webpatches": "12.0.x-dev",
+        "drupal/webpatches": "~12.0",
         "drupal/webship_portal": "1.0.x-dev",
         "drupal/webship_starter": "1.0.x-dev",
         "drupal/webships_starter": "2.0.x-dev",
