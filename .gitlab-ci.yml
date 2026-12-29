@@ -60,7 +60,7 @@ project:
       - SITE_TEMPLATE: webships_starter
         ENABLED_EXTENSION: webapi
   script:
-    - composer require --no-update "drupal/core-recommended:$DRUPAL_CORE"
+    - composer require --no-update "drupal/core:$DRUPAL_CORE"
     - composer update --with-all-dependencies
     # Where each Webship package came from.
     - |
