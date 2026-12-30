@@ -56,7 +56,8 @@ contributed modules without a Drupal 12 release yet, works only once it is insta
 Then upgrade to Drupal 12 (PHP 8.5 or newer; the project's DDEV configuration runs PHP 8.6):
 
 ```shell
-ddev composer require drupal/core:^12 drupal/search:^1 -W
+ddev composer require --no-update drupal/core:^12 drupal/search:^1
+ddev composer update -W
 ```
 
 Contributed modules that don't declare Drupal 12 support yet are allowed by the
