@@ -22,12 +22,12 @@ templates. The installer lists them:
 ## Create a project
 
 Composer runs inside DDEV, so nothing is needed on your machine but DDEV itself:
-DDEV 1.25 or newer, for PHP 8.5 (DDEV 1.24 does not offer it).
+DDEV 1.25.6 or newer, for PHP 8.6.
 
 ```shell
 mkdir -p ~/workspace/projects/my-website
 cd ~/workspace/projects/my-website
-ddev config --project-type=drupal11 --docroot=web --php-version=8.5
+ddev config --project-type=drupal11 --docroot=web --php-version=8.6
 ddev start
 ddev composer create-project drupal/website:~12.0
 ```
@@ -49,10 +49,11 @@ ddev drush site:install ../recipes/webship_starter -y --account-name=webmaster -
 The path is relative to the Drupal root. Use `website_starter`, `webship_starter`, `webship_portal`,
 `webapi_starter` or `webships_starter`.
 
-## Drupal 12 (beta)
+## Drupal 12
 
-The template installs the latest Drupal 11 by default. It also allows Drupal 12,
-which needs PHP 8.5, the PHP version of the project's DDEV configuration. To try it:
+The template installs the latest Drupal 11 first: the lenient plugin, which lets in the
+contributed modules without a Drupal 12 release yet, works only once it is installed.
+Then upgrade to Drupal 12 (PHP 8.5 or newer; the project's DDEV configuration runs PHP 8.6):
 
 ```shell
 ddev composer require drupal/core:^12 drupal/search:^1 -W
@@ -60,8 +61,8 @@ ddev composer require drupal/core:^12 drupal/search:^1 -W
 
 Contributed modules that don't declare Drupal 12 support yet are allowed by the
 `mglaman/composer-drupal-lenient` plugin (`extra.drupal-lenient.allowed-list`),
-and `webship/patches` adds `^12` to their info files. Search left Drupal core in
-Drupal 12; Webship Portal uses it. Some modules still fail on Drupal 12.
+and `webship/patches` patches them. Search left Drupal core in Drupal 12; Webship
+Portal uses it.
 
 ## Project layout
 
